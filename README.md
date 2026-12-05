@@ -31,9 +31,7 @@ For premium inspector additions, attach a WordPress JavaScript filter at the poi
 | Source | Responsibility |
 | --- | --- |
 | Free `src/blocks/marquee-simple/` and `src/blocks/marquee-item/` | Block metadata, editor and saved markup for the two Free blocks. |
-| Free `src/shared/marquee/editor/` | Shared Gutenberg controls, item templates, and preview lifecycle. |
-| Free `src/shared/marquee/markup/` | Shared Sass mixins and saved playback markup. |
-| Free `src/shared/marquee/runtime/` | `index.mjs` boots the public engine. `instances.mjs` discovers and owns mounted roots. `marquee.mjs` coordinates each root and its controls. `track.mjs` measures and moves one rail. `ticker.mjs` schedules motion, and `environment.mjs` shares browser listeners across roots. |
+| Free `src/shared/marquee/` | `editor.js` exports shared editor controls, item templates, and preview behavior. `view.js` starts the public runtime. `engine.js` manages Marquee instances, tracks, and the shared animation loop. The Sass mixins and saved playback markup live alongside these files. |
 | Pro `src/blocks/marquee/` | Advanced metadata, markup, transforms, and runtime adapter. `editor/` holds inspector controls, the upgrade action, and track observation. |
 | Pro `src/shared/marquee/` | Advanced configuration and reusable editor controls, navigation registration, and responsive styles. |
 
