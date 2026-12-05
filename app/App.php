@@ -16,6 +16,18 @@ final class App {
 		self::$ready = true;
 		define( 'FLBL_PRO_ACTIVE', true );
 		add_filter( 'flexify_blocks/block_registry', [ Module::class, 'extend_catalog' ] );
+		add_filter( 'block_categories_all', [ self::class, 'block_top_categories' ], PHP_INT_MAX );
+	}
+
+	public static function block_top_categories( array $categories ): array {
+		$pro_categories = [
+			[
+				'slug'  => 'flexify-blocks-pro',
+				'title' => __( 'Flexify Blocks Pro', 'flexify-blocks-pro' ),
+			],
+		];
+
+		return array_merge( $pro_categories, $categories );
 	}
 
 	public static function check_dependency(): void {

@@ -1,6 +1,8 @@
 # Flexify Blocks Pro
 
-Pro 1.0.0 extends Flexify Blocks 1.2.4 and the version 1 extension API. Install the two plugin directories side by side and keep Free active. Both use the **Flexify Blocks** inserter category and the existing block settings dashboard. The minimum declared platform is WordPress 6.3 and PHP 7.4.
+See [readme.txt](readme.txt) for release information and installation instructions. This guide covers development, packaging, and the Free extension API.
+
+Pro 1.0.0 extends Flexify Blocks 1.2.4 and the version 1 extension API. Install the two plugin directories side by side and keep Free active. Free blocks use the **Flexify Blocks** inserter category, and premium blocks use **Flexify Blocks Pro**. Both plugins use the existing block settings dashboard. The minimum declared platform is WordPress 6.3 and PHP 7.4.
 
 ## Startup and registration
 
@@ -45,7 +47,7 @@ Simple can convert through its inspector or the Gutenberg transform menu. Conver
 
 ## Development and packaging
 
-Use sibling Free and Pro development checkouts. Install each checkout’s npm dependencies. Run `npm run build` in each directory, and `composer dump-autoload --no-dev` in Pro after changing its namespace map. Pro’s build consumes Free’s dependency-extraction configuration and Sass mixins at build time. Production needs the compiled assets and PHP autoloader. Ship `flexify-blocks-pro.php`, `app/`, `vendor/`, and `build/` together inside the `flexify-blocks-pro/` plugin folder.
+Use sibling Free and Pro development checkouts. Install each checkout’s npm dependencies. Run `npm run build` in each directory, and `composer dump-autoload --no-dev` in Pro after changing its namespace map. Pro’s build consumes Free’s dependency-extraction configuration and Sass mixins at build time. Production needs the compiled assets and PHP autoloader. Ship `flexify-blocks-pro.php`, `readme.txt`, `app/`, `vendor/`, and `build/` together inside the `flexify-blocks-pro/` plugin folder.
 
 Run `node tests/marquee-engine.test.mjs` in Free for the shared animation regression suite. Before shipping independent updates, verify both plugin file orders, both parent toggles, a post saved by standalone, a Simple → Advanced → Simple round trip, and the behavior when Pro is deactivated. On multisite, check network activation with different block settings on two sites.
 

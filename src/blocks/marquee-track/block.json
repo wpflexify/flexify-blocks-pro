@@ -4,7 +4,7 @@
 	"name": "flexify-blocks/marquee-track",
 	"version": "4.4.2",
 	"title": "Marquee Track",
-	"category": "flexify-blocks",
+	"category": "flexify-blocks-pro",
 	"icon": "minus",
 	"description": "One scrolling row (or column) of a marquee.",
 	"ancestor": [ "flexify-blocks/advanced-marquee" ],

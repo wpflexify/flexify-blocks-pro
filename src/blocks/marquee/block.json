@@ -4,7 +4,7 @@
 	"name": "flexify-blocks/advanced-marquee",
 	"version": "4.4.2",
 	"title": "Advanced Marquee",
-	"category": "flexify-blocks",
+	"category": "flexify-blocks-pro",
 	"icon": "controls-repeat",
 	"description": "A seamless, infinite marquee. Build every item with native blocks.",
 	"keywords": [ "marquee", "ticker", "carousel", "logos", "scroll", "infinite" ],

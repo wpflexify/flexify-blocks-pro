@@ -4,7 +4,7 @@
 	"name": "flexify-blocks/marquee-next",
 	"version": "4.4.2",
 	"title": "Next",
-	"category": "flexify-blocks",
+	"category": "flexify-blocks-pro",
 	"description": "Set the Advanced Marquee to move toward the end.",
 	"textdomain": "flexify-blocks-pro",
 	"ancestor": [ "flexify-blocks/advanced-marquee" ],

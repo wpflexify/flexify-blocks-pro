@@ -4,7 +4,7 @@
 	"name": "flexify-blocks/marquee-play-pause",
 	"version": "4.4.2",
 	"title": "Play/Pause",
-	"category": "flexify-blocks",
+	"category": "flexify-blocks-pro",
 	"description": "Let visitors pause or resume all tracks in an Advanced Marquee.",
 	"textdomain": "flexify-blocks-pro",
 	"ancestor": [ "flexify-blocks/advanced-marquee" ],

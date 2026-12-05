@@ -2,6 +2,12 @@
     "name": "flexify-blocks-pro",
     "private": true,
     "version": "1.0.0",
-    "scripts": { "build": "wp-scripts build", "start": "wp-scripts start" },
-    "devDependencies": { "@wordpress/scripts": "^26.11.0", "sass": "^1.0.0", "puppeteer-core": "13.7.0" }
+    "scripts": { 
+        "build": "wp-scripts build", "start": "wp-scripts start" 
+    },
+    "devDependencies": { 
+        "@wordpress/scripts": "^26.11.0", 
+        "sass": "^1.0.0", 
+        "puppeteer-core": "13.7.0" 
+    }
 }
