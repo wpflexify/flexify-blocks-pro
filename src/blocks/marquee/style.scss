@@ -1,0 +1,488 @@
+@use '@marquee-core/markup/startup';
+@use '@marquee-core/markup/rail';
+
+@use '../../shared/marquee/styles/breakpoints' as bp;
+
+// name: fallback (null = no fallback so the consuming property uses its own)
+$responsive-vars: (
+	gap: 24px,
+	tgap: 16px,
+	w: null,
+	h: null,
+	minh: null,
+	maxh: null,
+	rot: null,
+	bleed: null,
+	overlap: null,
+);
+
+@mixin resolve-vars($level, $vars: $responsive-vars) {
+	@each $name, $fb in $vars {
+		$chain: null;
+		@if $level == 'd' {
+			$chain: var(--flbl-#{$name}-d);
+		} @else if $level == 't' {
+			$chain: var(--flbl-#{$name}-t, var(--flbl-#{$name}-d));
+		} @else {
+			$chain: var(--flbl-#{$name}-m, var(--flbl-#{$name}-t, var(--flbl-#{$name}-d)));
+		}
+		@if $fb {
+			@if $level == 'd' {
+				--flbl-#{$name}: var(--flbl-#{$name}-d, #{$fb});
+			} @else if $level == 't' {
+				--flbl-#{$name}: var(--flbl-#{$name}-t, var(--flbl-#{$name}-d, #{$fb}));
+			} @else {
+				--flbl-#{$name}: var(--flbl-#{$name}-m, var(--flbl-#{$name}-t, var(--flbl-#{$name}-d, #{$fb})));
+			}
+		} @else {
+			--flbl-#{$name}: #{$chain};
+		}
+	}
+}
+
+// Per-track responsive variables (resolved on the track element itself)
+$track-vars: (
+	trot: null,
+	tbleed: null,
+	toverlap: null,
+	toff: null,
+);
+
+// Show the full content with scripting disabled or reduced motion active.
+@mixin static-layout {
+	> .flbl_advanced_marquee__frame > .flbl_advanced_marquee__viewport {
+		--flbl-overflow-x: visible;
+		--flbl-overflow-y: visible;
+		height: auto;
+		max-height: none;
+		overflow: visible;
+	}
+	> .flbl_advanced_marquee__frame > .flbl_advanced_marquee__viewport > .flbl_advanced_marquee__tracks {
+		display: flex;
+		flex-direction: column;
+	}
+	.flbl_advanced_marquee__track {
+		flex: 0 0 auto;
+		--flbl-overflow-x: visible;
+		--flbl-overflow-y: visible;
+		height: auto;
+		max-height: none;
+		overflow: visible;
+	}
+	.flbl_advanced_marquee__rail {
+		width: 100%;
+		max-width: 100%;
+		height: auto;
+		direction: inherit;
+		transform: none !important;
+	}
+	.flbl_advanced_marquee__set {
+		flex-wrap: wrap;
+		padding: 0;
+		width: 100%;
+		justify-content: var(--flbl-justify, center);
+	}
+	.flbl_marquee_item {
+		min-width: 0;
+		max-width: 100%;
+		overflow-wrap: anywhere;
+	}
+	.flbl_marquee_item.flbl_marquee_item :is(img, video) {
+		max-width: 100%;
+	}
+	:is(.flbl_advanced_marquee__toggle, .flbl_advanced_marquee__navigation) {
+		display: none;
+	}
+}
+
+.flbl_advanced_marquee {
+	--flbl-device: d;
+	@include resolve-vars('d');
+	@media (max-width: bp.$tablet) {
+		--flbl-device: t;
+		@include resolve-vars('t');
+	}
+	@media (max-width: bp.$mobile) {
+		--flbl-device: m;
+		@include resolve-vars('m');
+	}
+
+	position: relative;
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: 100%;
+	width: var(--flbl-w, auto);
+
+	// Main-axis helpers
+	--flbl-cross: var(--flbl-align-y, center);
+	--flbl-justify: var(--flbl-align-x, center);
+	--flbl-nav-rotation: 0deg;
+	--flbl-nav-scale: 1;
+
+	&:dir(rtl) {
+		--flbl-nav-scale: -1;
+	}
+
+}
+
+.flbl_advanced_marquee__frame {
+	position: relative;
+	// Unset variables make these declarations invalid-at-computed-time, which
+	// resets them to their initial value, so nothing changes until a value is set.
+	transform: rotate(var(--flbl-rot));
+	transform-origin: var(--flbl-origin, center);
+	width: calc(100% + 2 * var(--flbl-bleed));
+	margin-inline: calc(-1 * var(--flbl-bleed));
+}
+
+// Cross-overlap sections: pull up over the previous section, set stacking, keep
+// rotated corners from creating a horizontal page scrollbar.
+.flbl_advanced_marquee {
+	z-index: var(--flbl-z);
+}
+
+.flbl_advanced_marquee.has-overlap {
+	margin-top: calc(-1 * var(--flbl-overlap));
+}
+
+.flbl_advanced_marquee.is-clip-x {
+	overflow-x: clip;
+	overflow-y: visible;
+}
+
+.flbl_advanced_marquee.is-items-upright .flbl_marquee_item {
+	rotate: calc(-1 * var(--flbl-rot));
+}
+
+.flbl_advanced_marquee__viewport {
+	position: relative;
+	display: flex;
+	box-sizing: border-box;
+	width: 100%;
+	height: var(--flbl-h, auto);
+	min-height: var(--flbl-minh, 0);
+	max-height: var(--flbl-maxh, none);
+	overflow: hidden;
+	overflow: clip;
+}
+
+.flbl_advanced_marquee__tracks {
+	--flbl-stack-row: 1;
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: var(--flbl-tgap, 16px);
+	min-width: 0;
+	min-height: 0;
+}
+
+.flbl_advanced_marquee__track {
+	// Per-track gap override: track value -> parent value
+	--flbl-gap: var(--flbl-tg-d, var(--flbl-gap-d, 24px));
+	@include resolve-vars('d', $track-vars);
+
+	// Unset variables leave every one of these at its initial value.
+	transform: rotate(var(--flbl-trot));
+	transform-origin: var(--flbl-torigin, center);
+	width: calc(100% + 2 * var(--flbl-tbleed));
+	margin-inline: calc(-1 * var(--flbl-tbleed));
+	translate: 0 var(--flbl-toff);
+	z-index: var(--flbl-tz);
+
+	position: relative;
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: row;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+	overflow: clip;
+}
+
+.flbl_advanced_marquee__track {
+	@include rail.physical-origin;
+}
+
+@media (max-width: bp.$tablet) {
+	.flbl_advanced_marquee__track {
+		@include resolve-vars('t', $track-vars);
+		--flbl-gap: var(--flbl-tg-t, var(--flbl-tg-d, var(--flbl-gap-t, var(--flbl-gap-d, 24px))));
+	}
+}
+
+@media (max-width: bp.$mobile) {
+	.flbl_advanced_marquee__track {
+		@include resolve-vars('m', $track-vars);
+		--flbl-gap: var(--flbl-tg-m, var(--flbl-tg-t, var(--flbl-tg-d, var(--flbl-gap-m, var(--flbl-gap-t, var(--flbl-gap-d, 24px))))));
+	}
+}
+
+// Cross-overlap between tracks: pull this track over the previous one.
+.flbl_advanced_marquee__track.has-overlap {
+	margin-top: calc(-1 * var(--flbl-toverlap));
+}
+
+.flbl_advanced_marquee__track.is-items-upright .flbl_marquee_item {
+	rotate: calc(-1 * (var(--flbl-rot, 0deg) + var(--flbl-trot, 0deg)));
+}
+
+// Stack: every track shares one box, so tilted tracks cross at a common centre.
+.flbl_advanced_marquee.is-stacked > .flbl_advanced_marquee__frame > .flbl_advanced_marquee__viewport > .flbl_advanced_marquee__tracks {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+
+	> .flbl_advanced_marquee__track {
+		grid-area: var(--flbl-stack-row, 1) / 1;
+		min-width: 0;
+	}
+}
+
+// Tilted tracks extend beyond the viewport box vertically (set by the engine).
+.flbl_advanced_marquee[data-flbl-tilt='true'] .flbl_advanced_marquee__viewport {
+	overflow-x: clip;
+	overflow-y: visible;
+}
+
+@include startup.reveal-fallback('.flbl_advanced_marquee:not(.flbl_advanced_marquee--editor, [data-flbl-static="true"]) .flbl_advanced_marquee__rail');
+
+.flbl_advanced_marquee__rail {
+	display: flex;
+	flex: none;
+	flex-direction: row;
+	align-self: stretch;
+	width: max-content;
+	@include rail.physical-direction;
+}
+
+.flbl_advanced_marquee__set {
+	display: flex;
+	flex: none;
+	flex-direction: row;
+	gap: var(--flbl-gap, 24px);
+	align-items: var(--flbl-cross, center);
+	align-self: stretch;
+	box-sizing: border-box;
+	position: relative;
+	@include rail.horizontal-seam(var(--flbl-gap, 24px));
+}
+
+.flbl_advanced_marquee[data-flbl-gpu='true'] .flbl_advanced_marquee__rail[data-flbl-moving] {
+	will-change: transform;
+}
+
+// Playback and navigation buttons.
+$control-button: ':is(.flbl_advanced_marquee__toggle, .flbl_advanced_marquee__navigation)';
+
+#{$control-button} {
+	position: relative;
+	z-index: 3;
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	vertical-align: middle;
+	box-sizing: border-box;
+	width: 32px;
+	height: 32px;
+	margin: 0;
+	padding: 0;
+	cursor: pointer;
+	color: #fff;
+	background: rgb(0 0 0 / 70%);
+	border: 0;
+	border-radius: 50%;
+
+	svg {
+		display: block;
+		inline-size: 18px;
+		block-size: 18px;
+		fill: currentColor;
+		pointer-events: none;
+	}
+
+	&:is(:disabled, [aria-disabled='true']) {
+		opacity: 0.45;
+		cursor: default;
+	}
+
+	&:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+		box-shadow: 0 0 0 4px #1e1e1e;
+	}
+}
+
+.flbl_advanced_marquee__toggle[aria-pressed='true'] [data-flbl-icon='pause'],
+.flbl_advanced_marquee__toggle:not([aria-pressed='true']) [data-flbl-icon='play'] {
+	display: none;
+}
+
+.flbl_advanced_marquee__navigation svg {
+	transform: rotate(var(--flbl-nav-rotation)) scaleX(var(--flbl-nav-scale));
+}
+
+// A Column containing only marquee controls forms a toolbar in both views.
+.flbl_advanced_marquee .wp-block-column:has(> #{$control-button}):not(:has(> :not(#{$control-button}, .block-list-appender))) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+
+	> #{$control-button} {
+		margin: 0;
+	}
+}
+
+// Layout blocks and controls participate in block order, outside the
+// clipping applied by each moving track.
+.flbl_advanced_marquee__viewport:has(> .flbl_advanced_marquee__tracks > :not(.flbl_advanced_marquee__track)) {
+	height: auto;
+	max-height: none;
+	overflow: visible;
+}
+
+.flbl_advanced_marquee__viewport > .flbl_advanced_marquee__tracks > :is(.flbl_advanced_marquee__toggle, .flbl_advanced_marquee__navigation) {
+	position: relative;
+	flex: 0 0 auto;
+	align-self: flex-start;
+	justify-self: start;
+	margin: 0;
+}
+
+.flbl_advanced_marquee__tracks > :not(.flbl_advanced_marquee__track, .flbl_advanced_marquee__toggle, .flbl_advanced_marquee__navigation) {
+	min-inline-size: 0;
+}
+
+// The editor and the first paint use the axis authored for this breakpoint.
+@mixin vertical-layout {
+	--flbl-cross: var(--flbl-align-x, center);
+	--flbl-justify: var(--flbl-align-y, center);
+	--flbl-nav-rotation: 90deg;
+	--flbl-nav-scale: 1;
+
+	> .flbl_advanced_marquee__frame > .flbl_advanced_marquee__viewport {
+		height: var(--flbl-h, 400px);
+	}
+
+	.flbl_advanced_marquee__tracks {
+		flex-direction: row;
+	}
+
+	.flbl_advanced_marquee__track {
+		flex: 1 1 0;
+		flex-direction: column;
+		justify-content: flex-start;
+		width: auto;
+		height: calc(100% + 2 * var(--flbl-tbleed));
+		margin-inline: 0;
+		margin-block: calc(-1 * var(--flbl-tbleed));
+		translate: var(--flbl-toff) 0;
+
+		&.has-overlap {
+			margin-block-start: 0;
+			margin-inline-start: calc(-1 * var(--flbl-toverlap));
+		}
+	}
+
+	.flbl_advanced_marquee__rail {
+		flex-direction: column;
+		width: auto;
+		height: max-content;
+	}
+
+	.flbl_advanced_marquee__set {
+		flex-direction: column;
+		padding-inline: 0;
+		padding-block-end: var(--flbl-gap, 24px);
+	}
+
+	&.is-overflow-cross {
+		--flbl-overflow-x: visible;
+		--flbl-overflow-y: clip;
+	}
+
+	> .flbl_advanced_marquee__frame > .flbl_advanced_marquee__viewport > .flbl_advanced_marquee__tracks:has(> :not(.flbl_advanced_marquee__track)) {
+		flex-wrap: wrap;
+
+		> #{$control-button} {
+			margin-inline-end: calc(100% - 32px);
+		}
+
+		> :not(.flbl_advanced_marquee__track, .flbl_advanced_marquee__toggle, .flbl_advanced_marquee__navigation) {
+			flex: 0 0 100%;
+		}
+	}
+
+	> .flbl_advanced_marquee__frame > .flbl_advanced_marquee__viewport > .flbl_advanced_marquee__tracks:has(> :not(.flbl_advanced_marquee__track)) > .flbl_advanced_marquee__track,
+	.flbl_advanced_marquee__track:not(.flbl_advanced_marquee__tracks > .flbl_advanced_marquee__track) {
+		height: calc(var(--flbl-h, 400px) + 2 * var(--flbl-tbleed, 0px));
+		max-height: var(--flbl-maxh, none);
+		min-height: var(--flbl-minh, 0px);
+	}
+}
+
+// Preserve overflow on the cross axis for rotated tracks and shadows.
+.flbl_advanced_marquee.is-overflow-cross {
+	--flbl-overflow-x: clip;
+	--flbl-overflow-y: visible;
+
+	.flbl_advanced_marquee__viewport,
+	.flbl_advanced_marquee__track {
+		overflow-x: var(--flbl-overflow-x);
+		overflow-y: var(--flbl-overflow-y);
+	}
+}
+
+@media (width > bp.$tablet) {
+	.flbl_advanced_marquee[data-flbl-axis-desktop='y'] {
+		@include vertical-layout;
+	}
+}
+@media (width > bp.$mobile) and (max-width: bp.$tablet) {
+	.flbl_advanced_marquee[data-flbl-axis-tablet='y'] {
+		@include vertical-layout;
+	}
+}
+@media (max-width: bp.$mobile) {
+	.flbl_advanced_marquee[data-flbl-axis-mobile='y'] {
+		@include vertical-layout;
+	}
+}
+
+.flbl_advanced_marquee:not(.flbl_advanced_marquee--editor, [data-flbl-static='false']) #{$control-button} {
+	visibility: hidden;
+}
+
+.flbl_advanced_marquee:not(.flbl_advanced_marquee--editor, [data-flbl-static='false']) .flbl_advanced_marquee__track,
+.flbl_advanced_marquee .flbl_advanced_marquee__track[data-flbl-scrollable] {
+	--flbl-overflow-x: auto;
+	--flbl-overflow-y: auto;
+	@include startup.scroll-strip;
+
+	> .flbl_advanced_marquee__rail {
+		direction: inherit;
+	}
+}
+
+.flbl_advanced_marquee[data-flbl-static='true'] {
+	@include static-layout;
+}
+
+@media (scripting: none) {
+	.flbl_advanced_marquee:not(.flbl_advanced_marquee--editor, [data-flbl-static='false']) {
+		@include static-layout;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.flbl_advanced_marquee:not(.flbl_advanced_marquee--editor, [data-flbl-static='false'], [data-flbl-ignore-reduced-motion]) {
+		@include static-layout;
+	}
+}
+
+// Empty saved parents and tracks stay editable while contributing no layout on
+// the published page.
+.flbl_advanced_marquee:not(.flbl_advanced_marquee--editor):has(> .flbl_advanced_marquee__frame > .flbl_advanced_marquee__viewport > .flbl_advanced_marquee__tracks:not(:has(> *))),
+.flbl_advanced_marquee:not(.flbl_advanced_marquee--editor) .flbl_advanced_marquee__track:has(> .flbl_advanced_marquee__rail > .flbl_advanced_marquee__set:not(:has(> *))) {
+	display: none;
+}

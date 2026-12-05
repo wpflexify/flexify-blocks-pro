@@ -1,0 +1,75 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "flexify-blocks/advanced-marquee",
+	"version": "4.4.2",
+	"title": "Advanced Marquee",
+	"category": "flexify-blocks",
+	"icon": "controls-repeat",
+	"description": "A seamless, infinite marquee. Build every item with native blocks.",
+	"keywords": [ "marquee", "ticker", "carousel", "logos", "scroll", "infinite" ],
+	"textdomain": "flexify-blocks-pro",
+	"allowedBlocks": [
+		"flexify-blocks/marquee-track",
+		"flexify-blocks/marquee-play-pause",
+		"flexify-blocks/marquee-previous",
+		"flexify-blocks/marquee-next",
+		"core/group",
+		"core/columns",
+		"core/cover",
+		"flexify-blocks/container"
+	],
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"direction": { "type": "object", "default": { "desktop": "left" } },
+		"moveMode": { "type": "string", "default": "continuous" },
+		"speedMode": { "type": "string", "default": "speed" },
+		"speed": { "type": "object", "default": { "desktop": 60 } },
+		"duration": { "type": "object", "default": { "desktop": 30 } },
+		"startDelay": { "type": "number", "default": 0 },
+		"timing": { "type": "string", "default": "linear" },
+		"pauseOnHover": { "type": "boolean", "default": true },
+		"hoverBehavior": { "type": "string", "default": "pause" },
+		"hoverSlow": { "type": "number", "default": 25 },
+		"hoverScope": { "type": "string", "default": "track" },
+		"smoothHover": { "type": "boolean", "default": true },
+		"pauseOnFocus": { "type": "boolean", "default": true },
+		"alternateRows": { "type": "boolean", "default": true },
+		"stackRow": { "type": "number", "default": 1 },
+		"trackLayout": { "type": "string", "default": "flow" },
+
+		"gap": { "type": "object", "default": { "desktop": "24px" } },
+		"trackGap": { "type": "object", "default": { "desktop": "16px" } },
+		"width": { "type": "object", "default": {} },
+		"height": { "type": "object", "default": {} },
+		"minHeight": { "type": "object", "default": {} },
+		"maxHeight": { "type": "object", "default": {} },
+		"alignX": { "type": "string", "default": "center" },
+		"alignY": { "type": "string", "default": "center" },
+		"overflow": { "type": "string", "default": "hidden" },
+
+		"rotation": { "type": "object", "default": {} },
+		"rotateOrigin": { "type": "string", "default": "center" },
+		"itemsUpright": { "type": "boolean", "default": false },
+		"bleed": { "type": "object", "default": {} },
+		"overlap": { "type": "object", "default": {} },
+		"zIndex": { "type": "string", "default": "" },
+		"clipSideways": { "type": "boolean", "default": true },
+
+
+
+
+		"pauseOutOfView": { "type": "boolean", "default": true },
+		"optimize": { "type": "boolean", "default": true },
+		"respectReducedMotion": { "type": "boolean", "default": true },
+		"ariaLabel": { "type": "string", "default": "" }
+	},
+	"editorScript": [ "flexify-blocks-advanced-marquee-view-script", "file:./index.js" ],
+	"editorStyle": [ "flexify-blocks-advanced-marquee-style", "file:./index.css" ],
+	"style": "file:./style-index.css",
+	"viewScript": "file:./runtime.js"
+}

@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "flexify-blocks/marquee-previous",
+	"version": "4.4.2",
+	"title": "Previous",
+	"category": "flexify-blocks",
+	"description": "Set the Advanced Marquee to move toward the start.",
+	"textdomain": "flexify-blocks-pro",
+	"ancestor": [ "flexify-blocks/advanced-marquee" ],
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"customClassName": false
+	},
+	"editorScript": "file:./index.js"
+}

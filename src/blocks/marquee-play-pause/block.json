@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "flexify-blocks/marquee-play-pause",
+	"version": "4.4.2",
+	"title": "Play/Pause",
+	"category": "flexify-blocks",
+	"description": "Let visitors pause or resume all tracks in an Advanced Marquee.",
+	"textdomain": "flexify-blocks-pro",
+	"ancestor": [ "flexify-blocks/advanced-marquee" ],
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"customClassName": false
+	},
+	"editorScript": "file:./index.js"
+}

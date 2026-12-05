@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "flexify-blocks/marquee-track",
+	"version": "4.4.2",
+	"title": "Marquee Track",
+	"category": "flexify-blocks",
+	"icon": "minus",
+	"description": "One scrolling row (or column) of a marquee.",
+	"ancestor": [ "flexify-blocks/advanced-marquee" ],
+	"allowedBlocks": [ "flexify-blocks/marquee-item" ],
+	"textdomain": "flexify-blocks-pro",
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"reusable": false
+	},
+	"attributes": {
+		"directionMode": { "type": "string", "default": "auto" },
+		"speed": { "type": "object", "default": {} },
+		"duration": { "type": "object", "default": {} },
+		"gap": { "type": "object", "default": {} },
+		"hoverPause": { "type": "string", "default": "inherit" },
+		"rotation": { "type": "object", "default": {} },
+		"rotateOrigin": { "type": "string", "default": "center" },
+		"itemsUpright": { "type": "boolean", "default": false },
+		"bleed": { "type": "object", "default": {} },
+		"overlap": { "type": "object", "default": {} },
+		"offset": { "type": "object", "default": {} },
+		"zIndex": { "type": "string", "default": "" }
+	},
+	"editorScript": "file:./index.js"
+}

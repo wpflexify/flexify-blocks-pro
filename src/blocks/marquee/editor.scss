@@ -1,0 +1,50 @@
+// Editor-only adjustments. The editor shows the real marquee layout (one
+// clipped strip with clones) at all times; Play only starts the motion.
+
+.flbl_advanced_marquee--editor {
+	.flbl_marquee_item {
+		outline: 1px dashed rgb(0 0 0 / 20%);
+		outline-offset: -1px;
+	}
+
+	// Keep an empty track tall enough to remain selectable.
+	.flbl_advanced_marquee__track:not(:has(.flbl_marquee_item)) {
+		min-height: 56px;
+	}
+
+	// Clones are display-only copies: never selectable or editable.
+	.flbl_advanced_marquee__set[data-flbl-clone] {
+		user-select: none;
+		pointer-events: none;
+	}
+
+}
+
+.flbl_advanced_marquee-panel {
+	&__device {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 8px;
+	}
+
+	&__hint {
+		margin: 0 0 12px;
+		font-size: 12px;
+		color: #757575;
+	}
+}
+
+.flbl_marquee_field {
+	margin-bottom: 16px;
+
+	&__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 4px;
+		font-size: 11px;
+		font-weight: 500;
+		text-transform: uppercase;
+	}
+}

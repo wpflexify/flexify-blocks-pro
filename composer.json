@@ -1,0 +1,5 @@
+{
+    "name": "wpflexify/flexify-blocks-pro",
+    "type": "wordpress-plugin",
+    "autoload": { "psr-4": { "FlexifyBlocksPro\\": "app/" } }
+}

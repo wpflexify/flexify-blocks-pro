@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "flexify-blocks/marquee-next",
+	"version": "4.4.2",
+	"title": "Next",
+	"category": "flexify-blocks",
+	"description": "Set the Advanced Marquee to move toward the end.",
+	"textdomain": "flexify-blocks-pro",
+	"ancestor": [ "flexify-blocks/advanced-marquee" ],
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"customClassName": false
+	},
+	"editorScript": "file:./index.js"
+}
